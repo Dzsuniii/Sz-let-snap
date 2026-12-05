@@ -1,998 +1,304 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff9ef">
-
-<title>Boldog születésnapot, Grétiii! 🎂</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
-
-<style>
-:root {
-    --cream: #f3f8fc;
-    --peach: #dceaf4;
-    --orange: #739bb8;
-    --yellow: #d9e8f2;
-    --green: #9eb8c8;
-    --dark: #344b5c;
-    --muted: #718797;
-    --white: #ffffff;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--cream);
-    color: var(--dark);
-    font-family: 'DM Sans', sans-serif;
-    overflow-x: hidden;
-}
-
-button {
-    font-family: inherit;
-}
-
-.background {
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background:
-        radial-gradient(ellipse at 12% 12%, #e1eff8 0%, transparent 36%),
-        radial-gradient(ellipse at 88% 62%, #dceaf3 0%, transparent 38%),
-        linear-gradient(180deg, #f8fbfe 0%, #edf5fa 58%, #e5f0f7 100%);
-}
-
-/* Kifejezetten kontrasztos, rétegzett hóesés */
-#snowfall {
-    position: fixed;
-    inset: 0;
-    z-index: 8;
-    pointer-events: none;
-    overflow: hidden;
-}
-
-.snowflake {
-    position: absolute;
-    top: -30px;
-    color: #ffffff;
-    user-select: none;
-    filter: drop-shadow(0 2px 5px rgba(30, 50, 65, 0.45)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.3));
-    animation: snowFall linear infinite;
-    will-change: transform, opacity;
-}
-
-@keyframes snowFall {
-    0% {
-        transform: translate3d(0, -5vh, 0) rotate(0deg);
-        opacity: 0;
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Boldog születésnapot, Grétiii! 🎂</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
     }
-    15% {
-        opacity: 0.95;
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
     }
-    85% {
-        opacity: 0.9;
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
     }
-    100% {
-        transform: translate3d(var(--drift), 110vh, 0) rotate(360deg);
-        opacity: 0.2;
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
     }
-}
-
-/* Havas táj a lap alján */
-.winter-landscape {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 125px;
-    z-index: -1;
-    pointer-events: none;
-    opacity: .85;
-    background:
-        radial-gradient(ellipse 42% 75% at 12% 100%, #d5e5ef 0 58%, transparent 60%),
-        radial-gradient(ellipse 38% 82% at 45% 108%, #e1edf4 0 58%, transparent 60%),
-        radial-gradient(ellipse 45% 80% at 83% 108%, #d4e4ee 0 58%, transparent 60%),
-        linear-gradient(to top, #eaf3f8 0%, #eaf3f8 17%, transparent 18%);
-}
-
-/* FELSŐ NAVIGÁCIÓ */
-
-.topbar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 25px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 20;
-}
-
-.logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 21px;
-    color: #55758d;
-}
-
-.logo span {
-    color: #739bb8;
-}
-
-.music-button {
-    border: 1px solid #d4e3ed;
-    background: #ffffffd9;
-    color: #405b6e;
-    border-radius: 40px;
-    padding: 12px 19px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    transition: .3s;
-    font-size: 11px;
-    letter-spacing: 1px;
-    backdrop-filter: blur(5px);
-}
-
-.music-button:hover {
-    background: white;
-    transform: translateY(-3px);
-}
-
-.music-icon {
-    font-size: 18px;
-    color: #739bb8;
-}
-
-/* NYITÓOLDAL */
-
-.hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 110px 20px 90px;
-    position: relative;
-}
-
-.hero-label {
-    background: #ffffffd9;
-    border: 1px solid #d7e5ee;
-    padding: 10px 22px;
-    border-radius: 40px;
-    color: #668aa3;
-    font-size: 10px;
-    letter-spacing: 3px;
-    margin-bottom: 30px;
-    animation: appear 1s ease both;
-}
-
-.hero h1 {
-    font-family: 'Pacifico', cursive;
-    font-weight: 400;
-    font-size: clamp(53px, 10vw, 105px);
-    line-height: 1.35;
-    color: #638ba7;
-    animation: appear 1.3s ease both;
-}
-
-.hero h1 span {
-    color: #8baec2;
-    display: block;
-}
-
-.hero-subtitle {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(19px, 3vw, 27px);
-    margin-top: 25px;
-    color: #526d80;
-    animation: appear 1.7s ease both;
-}
-
-.hero-description {
-    max-width: 490px;
-    font-size: 13px;
-    line-height: 2;
-    color: #718797;
-    margin-top: 22px;
-    animation: appear 2s ease both;
-}
-
-.hero-buttons {
-    margin-top: 38px;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-
-.button-primary {
-    background: linear-gradient(135deg, #7da6c0, #628ba8);
-    color: white;
-    border: none;
-    padding: 16px 27px;
-    border-radius: 40px;
-    font-size: 12px;
-    cursor: pointer;
-    box-shadow: 0 8px 22px #789eb733;
-    transition: .3s;
-}
-
-.button-primary:hover {
-    background: #587f9b;
-    transform: translateY(-4px);
-}
-
-.button-secondary {
-    background: white;
-    color: #58758a;
-    border: 1px solid #d5e4ed;
-    padding: 16px 27px;
-    border-radius: 40px;
-    font-size: 12px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.button-secondary:hover {
-    background: #eaf3f8;
-}
-
-.hero-bottom {
-    position: absolute;
-    bottom: 27px;
-    color: #91a8b7;
-    font-size: 10px;
-    letter-spacing: 3px;
-}
-
-/* SZEKCIÓK VEZÉRLÉSE */
-.toggle-section {
-    display: none;
-}
-
-.toggle-section.visible {
-    display: block;
-    animation: reveal .9s ease both;
-}
-
-/* ÁLTALÁNOS SZEKCIÓK */
-
-section {
-    padding: 100px 22px;
-}
-
-.section-heading {
-    text-align: center;
-    margin-bottom: 50px;
-}
-
-.section-heading span {
-    font-size: 10px;
-    color: #7d9fb5;
-    letter-spacing: 4px;
-}
-
-.section-heading h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 5vw, 48px);
-    font-weight: 500;
-    color: #526f83;
-    margin-top: 13px;
-}
-
-/* GALÉRIA */
-
-.gallery {
-    max-width: 1050px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
-}
-
-.photo-card {
-    position: relative;
-    background: #ffffffed;
-    padding: 18px;
-    border: 1px solid #d8e6ee;
-    border-radius: 16px;
-    box-shadow: 0 12px 35px #526f8318;
-    transition: .4s;
-}
-
-.photo-card::before,
-.photo-card::after {
-    position: absolute;
-    left: 0;
-    right: 0;
-    z-index: 2;
-    text-align: center;
-    color: #9bb9cb;
-    font-size: 19px;
-    letter-spacing: 9px;
-    pointer-events: none;
-    text-shadow: 0 1px 4px #fff;
-}
-
-.photo-card::before {
-    content: "❄  ✧  ❄  ✧  ❄";
-    top: 3px;
-}
-
-.photo-card::after {
-    content: "✧  ❄  ✧  ❄  ✧";
-    bottom: 53px;
-}
-
-.photo-card:hover {
-    transform: translateY(-8px) rotate(-1deg);
-}
-
-.photo-card img {
-    display: block;
-    width: 100%;
-    height: 410px;
-    object-fit: cover;
-    border: 3px solid #e4eef4;
-    border-radius: 9px;
-}
-
-.photo-caption {
-    text-align: center;
-    padding: 18px 5px 10px;
-    font-family: 'Playfair Display', serif;
-    color: #718fa4;
-    font-size: 18px;
-}
-
-/* KEDVES GONDOLAT */
-
-.message-banner {
-    background: linear-gradient(120deg, #e4eff6, #edf5f9 55%, #dceaf2);
-    text-align: center;
-    padding: 100px 25px;
-}
-
-.message-banner .decoration {
-    font-size: 35px;
-    margin-bottom: 20px;
-    filter: saturate(.55);
-}
-
-.message-banner p {
-    max-width: 780px;
-    margin: auto;
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(23px, 4vw, 35px);
-    line-height: 1.65;
-    color: #536e81;
-}
-
-.message-banner .small-text {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
-    margin-top: 25px;
-    color: #829bab;
-    letter-spacing: 2px;
-}
-
-/* SZEMÉLYES JELLEMZÉS */
-
-.personal-card {
-    position: relative;
-    max-width: 850px;
-    margin: auto;
-    padding: clamp(28px, 6vw, 68px);
-    background: linear-gradient(145deg, #ffffff, #f4f9fc);
-    border: 1px solid #d9e7ef;
-    border-radius: 18px;
-    box-shadow: 0 15px 50px #526f831b;
-}
-
-.personal-card::before,
-.personal-card::after {
-    content: "❄  ✧  ❄  ✧  ❄";
-    display: block;
-    text-align: center;
-    color: #9bb8c9;
-    font-size: 17px;
-    letter-spacing: 7px;
-}
-
-.personal-card::before { margin-bottom: 25px; }
-.personal-card::after { margin-top: 28px; }
-
-.personal-label {
-    text-align: center;
-    font-size: 10px;
-    letter-spacing: 4px;
-    color: #7d9fb5;
-}
-
-.personal-card h2 {
-    text-align: center;
-    font-family: 'Pacifico', cursive;
-    font-weight: 400;
-    font-size: clamp(38px, 7vw, 65px);
-    color: #739bb5;
-    margin: 20px 0 40px;
-}
-
-.personal-text {
-    max-width: 690px;
-    margin: 0 auto;
-    padding: clamp(20px, 4vw, 34px);
-    background: #fbfdff;
-    border: 1px solid #e0ebf2;
-    border-radius: 14px;
-    font-family: 'DM Sans', sans-serif;
-    color: #40596b;
-    font-size: clamp(17px, 2.2vw, 20px);
-    font-weight: 400;
-    line-height: 1.9;
-    box-shadow: inset 0 0 24px #c5dbe91a;
-}
-
-.personal-text p {
-    margin-bottom: 22px;
-}
-
-.personal-text p:last-child { margin-bottom: 0; }
-
-.personal-text .emphasis {
-    color: #668ba4;
-    font-weight: 700;
-    border-top: 1px solid #dce8ef;
-    padding-top: 20px;
-}
-
-.personal-signature {
-    text-align: center;
-    margin-top: 40px;
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    color: #739bb5;
-}
-
-/* ZÁRÁS */
-
-.closing {
-    text-align: center;
-    background: linear-gradient(135deg, #e5eff5, #dceaf2);
-    padding: 85px 20px;
-}
-
-.closing h2 {
-    font-family: 'Pacifico', cursive;
-    font-size: clamp(38px, 7vw, 65px);
-    color: #739bb5;
-    font-weight: 400;
-}
-
-.closing p {
-    max-width: 550px;
-    margin: 22px auto 0;
-    font-size: 13px;
-    line-height: 2.1;
-    color: #637d8f;
-}
-
-.closing-decoration {
-    font-size: 26px;
-    margin-top: 25px;
-    filter: saturate(.55);
-}
-
-/* KIEMELT ALÁÍRÁS KÁRTYA */
-.signature-card {
-    max-width: 780px;
-    margin: 45px auto 0;
-    background: #ffffff;
-    border: 2px dashed #739bb5;
-    border-radius: 16px;
-    padding: 30px 22px;
-    box-shadow: 0 10px 30px rgba(115, 155, 184, 0.2);
-    text-align: center;
-}
-
-.signature-card .sig-title {
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: #7d9fb5;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-    font-weight: 600;
-}
-
-.signature-card .sig-text {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(17px, 2.2vw, 21px);
-    color: #344b5c;
-    line-height: 1.7;
-}
-
-.signature-card .sig-text span {
-    color: #638ba7;
-    font-weight: 700;
-}
-
-.signature-card .sig-subtext {
-    display: block;
-    margin-top: 6px;
-    font-size: 14px;
-    font-family: 'DM Sans', sans-serif;
-    color: #718797;
-    font-style: italic;
-}
-
-/* Váltó gombok a szekciók alján */
-.section-switch-container {
-    text-align: center;
-    margin-top: 35px;
-}
-
-.button-switch {
-    background: #ffffff;
-    color: #638ba7;
-    border: 1px solid #a4c2d4;
-    padding: 12px 25px;
-    border-radius: 30px;
-    font-size: 11px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(115, 155, 184, 0.15);
-    transition: .3s;
-}
-
-.button-switch:hover {
-    background: #eaf3f8;
-    transform: translateY(-2px);
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #8ca4b4;
-    font-size: 9px;
-    letter-spacing: 3px;
-}
-
-/* ANIMÁCIÓK */
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(22px);
+    p {
+      margin: 1em 0;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    a {
+      color: #1a1a1a;
     }
-}
-
-@keyframes reveal {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
+    a:visited {
+      color: #1a1a1a;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    img {
+      max-width: 100%;
     }
-}
-
-/* Csillanások */
-.confetti-piece {
-    position: absolute;
-    top: -20px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    box-shadow: 0 0 8px #ffffffcc;
-    animation: confettiFall linear forwards;
-}
-
-@keyframes confettiFall {
-    to {
-        transform: translateY(110vh) rotate(720deg);
-        opacity: 0;
+    svg {
+      height: auto;
+      max-width: 100%;
     }
-}
-
-/* MOBIL */
-
-@media(max-width: 700px) {
-    .topbar {
-        padding: 17px 15px;
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
     }
-
-    .logo {
-        font-size: 17px;
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
     }
-
-    .music-button {
-        padding: 10px 12px;
-        font-size: 9px;
+    h6 {
+      font-weight: normal;
     }
-
-    .gallery {
-        grid-template-columns: 1fr;
-        max-width: 450px;
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
     }
-
-    .photo-card img {
-        height: 360px;
+    li > ol, li > ul {
+      margin-top: 0;
     }
-    
-    .photo-card::before,
-    .photo-card::after {
-        font-size: 15px;
-        letter-spacing: 5px;
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
     }
-
-    .personal-text {
-        padding: 20px;
-        line-height: 1.8;
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
     }
-
-    section {
-        padding: 75px 18px;
+    pre {
+      margin: 1em 0;
+      overflow: auto;
     }
-
-    .hero {
-        padding-top: 115px;
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
     }
-
-    .winter-landscape { 
-        height: 90px; 
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
     }
-}
-</style>
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
 </head>
-
 <body>
-
-<div class="background"></div>
-<div class="winter-landscape" aria-hidden="true"></div>
-<div id="snowfall" aria-hidden="true"></div>
-<div id="confetti"></div>
-
-<!-- ZENE -->
-<audio id="birthdayMusic" loop preload="none">
-    <source src="Happy Birthday Song Remix 🎂🔥 Powerful Beats & Party Vibes!.mp3" type="audio/mpeg">
-</audio>
-
-<header class="topbar">
-    <div class="logo">A little surprise <span>✦</span></div>
-
-    <button class="music-button" id="musicButton">
-        <span class="music-icon">♫</span>
-        <span id="musicLabel">ZENE INDÍTÁSA</span>
-    </button>
+<header id="title-block-header">
+<h1 class="title">Boldog születésnapot, Grétiii! 🎂</h1>
 </header>
+<div class="background">
 
-<!-- NYITÓOLDAL -->
+</div>
+<div class="winter-landscape" aria-hidden="true">
 
-<header class="hero">
+</div>
+<div id="snowfall" aria-hidden="true">
 
-    <div class="hero-label">
-        TODAY IS ALL ABOUT YOU ✦
-    </div>
+</div>
+<div id="orchid-garden" aria-hidden="true">
 
-    <h1>
-        Boldog születésnapot,
-        <span>Grétiii!</span>
-    </h1>
+</div>
+<div id="confetti">
 
-    <div class="hero-subtitle">
-        Egy különleges nap egy igazán jó embernek.
-    </div>
-
-    <p class="hero-description">
-        Egy kis meglepetés, néhány kedves gondolat
-        és egy csokor jókívánság erre a különleges napra.
-        Remélem, mosolyt csal majd az arcodra! 😊
-    </p>
-
-    <!-- FELCSERÉLT GOMBOK: Elöl a meglepetés virág, utána a levél -->
-    <div class="hero-buttons">
-
-        <button class="button-primary" onclick="showSection('gallery')">
-            Nézd meg a meglepetést ↓
-        </button>
-
-        <button class="button-secondary" onclick="showSection('personal')">
-            Van valami, amit szeretnék elmondani ✨
-        </button>
-
-    </div>
-
-    <div class="hero-bottom">
-        SCROLL DOWN · A LITTLE SURPRISE AWAITS
-    </div>
-
-</header>
-
-<!-- KÉPEK SZEKCIÓ (Alapból rejtve) -->
-
+</div>
+<div class="topbar">
+<div class="logo">
+A little surprise <span>✦</span>
+</div>
+<span class="music-icon">♫</span> <span id="musicLabel">ZENE
+INDÍTÁSA</span>
+</div>
+<div class="hero">
+<div class="hero-label">
+TODAY IS ALL ABOUT YOU ✦
+</div>
+<h1 id="boldog-születésnapot-grétiii">Boldog születésnapot,
+<span>Grétiii!</span></h1>
+<div class="hero-subtitle">
+Egy különleges nap egy igazán jó embernek.
+</div>
+<p>Egy kis meglepetés, néhány kedves gondolat és egy csokor jókívánság
+erre a különleges napra. Remélem, mosolyt csal majd az arcodra! 😊</p>
+<div class="hero-buttons">
+Nézd meg a meglepetést ↓
+Van valami, amit szeretnék elmondani ✨
+</div>
+<div class="hero-bottom">
+SCROLL DOWN · A LITTLE SURPRISE AWAITS
+</div>
+</div>
 <section id="gallery" class="toggle-section">
-
-    <div class="section-heading">
-        <span>A LITTLE COLLECTION OF BEAUTY</span>
-        <h2>Néhány szép pillanat</h2>
-    </div>
-
-    <div class="gallery">
-
-        <div class="photo-card">
-            <img src="virág1.jpg" alt="Virágok Gréti születésnapjára">
-            <div class="photo-caption">
-                Egy kis hó és virág néked ✿
-            </div>
-        </div>
-
-        <div class="photo-card">
-            <img src="IMG_6590 (1).png" alt="Virágok és szépség">
-            <div class="photo-caption">
-                2 Boss speciálba ☀
-            </div>
-        </div>
-
-    </div>
-
-    <!-- Váltó gomb a személyes üzenethez -->
-    <div class="section-switch-container">
-        <button class="button-switch" onclick="showSection('personal')">
-            Tovább a személyes üzenethez ✨
-        </button>
-    </div>
-
+<div class="section-heading">
+<span>A LITTLE COLLECTION OF BEAUTY</span>
+<h2 id="néhány-szép-pillanat">Néhány szép pillanat</h2>
+</div>
+<div class="gallery">
+<div class="photo-card">
+<img src="virág1.jpg" alt="Virágok Gréti születésnapjára" />
+<div class="photo-caption">
+Egy kis hó és virág néked ✿
+</div>
+</div>
+<div class="photo-card">
+<img src="IMG_6590%20(1).png" alt="Virágok és szépség" />
+<div class="photo-caption">
+2 Boss speciálba ☀
+</div>
+</div>
+</div>
+<div class="section-switch-container">
+Tovább a személyes üzenethez ✨
+</div>
 </section>
-
-<!-- KEDVES GONDOLAT -->
-
-<section class="message-banner toggle-section" id="bannerSection">
-
-    <div class="decoration">🌼 ✨ 🌷</div>
-
-    <p>
-        „Az élet szépsége sokszor a legapróbb
-        dolgokban rejlik. A legszebb pedig az,
-        amikor valaki ezt észre is veszi,
-        és másokkal is képes megosztani.”
-    </p>
-
-    <div class="small-text">
-        NEVER STOP NOTICING THE LITTLE THINGS
-    </div>
-
+<section id="bannerSection" class="message-banner toggle-section">
+<div class="decoration">
+🌼 ✨ 🌷
+</div>
+<p>„Az élet szépsége sokszor a legapróbb dolgokban rejlik. A legszebb
+pedig az, amikor valaki ezt észre is veszi, és másokkal is képes
+megosztani.”</p>
+<div class="small-text">
+NEVER STOP NOTICING THE LITTLE THINGS
+</div>
 </section>
-
-<!-- SZEMÉLYES JELLEMZÉS (Alapból rejtve) -->
-
 <section id="personal" class="toggle-section">
-
-    <div class="personal-card">
-
-        <div class="personal-label">
-            A FEW WORDS JUST FOR YOU
-        </div>
-
-        <h2>Grétiii ☀</h2>
-
-        <div class="personal-text">
-
-            <p>
-                Vannak emberek, akik egyszerűen szebbé teszik
-                a körülöttük lévők mindennapjait, és szerintem
-                te pontosan ilyen ember vagy.
-            </p>
-
-            <p>
-                A kedvességed, a törődő természeted és az,
-                ahogyan másokhoz fordulsz, igazán különlegessé
-                tesz. Képes vagy örülni az apró dolgoknak,
-                meglátni a szépet a hétköznapokban, és sokszor
-                talán észre sem veszed, de a jelenléteddel
-                mások napját is jobbá teszed.
-            </p>
-
-            <p>
-                Egy fantasztikus személyiség vagy, és remélem,
-                hogy mindig tisztában leszel azzal, mennyi
-                érték rejlik benned. Soha ne változz meg,
-                maradj mindig ilyen kedves, vidám és csodás
-                ember, amilyen most vagy!
-            </p>
-
-            <p class="emphasis">
-                Kívánom, hogy az élet legalább annyi szépséget,
-                örömöt és mosolyt adjon neked, amennyit te
-                adsz a körülötted lévőknek.
-            </p>
-
-        </div>
-
-        <div class="personal-signature">
-            Legyen csodás születésnapod, Grétiii! ☀
-        </div>
-
-    </div>
-
-    <!-- Váltó gomb a képekhez -->
-    <div class="section-switch-container">
-        <button class="button-switch" onclick="showSection('gallery')">
-            ← Vissza a képekhez
-        </button>
-    </div>
-
+<div class="personal-card">
+<div class="personal-label">
+A FEW WORDS JUST FOR YOU
+</div>
+<h2 id="grétiii">Grétiii ☀</h2>
+<div class="personal-text">
+<p>Vannak emberek, akik egyszerűen szebbé teszik a körülöttük lévők
+mindennapjait, és szerintem te pontosan ilyen ember vagy.</p>
+<p>A kedvességed, a törődő természeted és az, ahogyan másokhoz fordulsz,
+igazán különlegessé tesz. Képes vagy örülni az apró dolgoknak, meglátni
+a szépet a hétköznapokban, és sokszor talán észre sem veszed, de a
+jelenléteddel mások napját is jobbá teszed.</p>
+<p>Egy fantasztikus személyiség vagy, és remélem, hogy mindig tisztában
+leszel azzal, mennyi érték rejlik benned. Soha ne változz meg, maradj
+mindig ilyen kedves, vidám és csodás ember, amilyen most vagy!</p>
+<p>Kívánom, hogy az élet legalább annyi szépséget, örömöt és mosolyt
+adjon neked, amennyit te adsz a körülötted lévőknek.</p>
+</div>
+<div class="personal-signature">
+Legyen csodás születésnapod, Grétiii! ☀
+</div>
+</div>
+<div class="section-switch-container">
+← Vissza a képekhez
+</div>
 </section>
-
-<!-- ZÁRÓ RÉSZ -->
-
-<section class="closing">
-
-    <h2>Legyen csodás éved!</h2>
-
-    <p>
-        Rengeteg nevetést, vidám pillanatot,
-        új élményeket, sok-sok sikert és
-        megannyi apró boldogságot kívánok neked!
-
-        <br><br>
-
-        Érezd jól magad, ünnepelj nagyot,
-        és legyen ez a nap legalább olyan
-        különleges, mint amilyen te vagy!
-    </p>
-
-    <div class="closing-decoration">
-        🌷 🎂 ☀️ 🎉
-    </div>
-
-    <!-- FRISSÍTETT ALÁÍRÁS (felesleges szövegek nélkül) -->
-    <div class="signature-card">
-        <div class="sig-title">✦ Születésnapi jókívánság ✦</div>
-        <div class="sig-text">
-            Küldi: <span>Farkas Aurél - Dzsuniii</span><br>
-            <span class="sig-subtext">A Vajdák vajdája, államférfi, békaember</span>
-            <br><br>
-            Címzett: <span>Szilágyi Gréta - Grétiii</span><br>
-            <span class="sig-subtext">Mesterlövész, Főnökasszony, versenypilóta</span> részére.
-        </div>
-    </div>
-
+<section id="legyen-csodás-éved" class="closing">
+<h2>Legyen csodás éved!</h2>
+<p>Rengeteg nevetést, vidám pillanatot, új élményeket, sok-sok sikert és
+megannyi apró boldogságot kívánok neked!<br />
+<br />
+Érezd jól magad, ünnepelj nagyot, és legyen ez a nap legalább olyan
+különleges, mint amilyen te vagy!</p>
+<div class="closing-decoration">
+🌷 🎂 ☀️ 🎉
+</div>
+<div class="signature-card">
+<div class="sig-title">
+✦ Születésnapi jókívánság ✦
+</div>
+<div class="sig-text">
+Küldi: <span>Farkas Aurél - Dzsuniii</span><br />
+<span class="sig-subtext">A Vajdák vajdája, államférfi,
+békaember</span><br />
+<br />
+Címzett: <span>Szilágyi Gréta - Grétiii</span><br />
+<span class="sig-subtext">Mesterlövész, Főnökasszony,
+versenypilóta</span> részére.
+</div>
+</div>
 </section>
-
-<footer>
-    MADE WITH CARE · A LITTLE BIRTHDAY SURPRISE
-</footer>
-
-<script>
-// TÖBBRÉTEGŰ, LÁTVÁNYOS HÓESÉS PARALAXIS HATÁSSAL
-(() => {
-    const layer = document.getElementById("snowfall");
-    if (!layer) return;
-
-    const symbols = ["❄", "❅", "❆", "•"];
-    const isMobile = window.matchMedia("(max-width: 700px)").matches;
-    const snowCount = isMobile ? 35 : 65;
-
-    for (let i = 0; i < snowCount; i++) {
-        const flake = document.createElement("span");
-        flake.className = "snowflake";
-        flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-        flake.style.left = Math.random() * 100 + "vw";
-        
-        const isForeground = Math.random() > 0.6;
-        
-        if (isForeground) {
-            flake.style.fontSize = (13 + Math.random() * 9) + "px";
-            flake.style.opacity = (0.8 + Math.random() * 0.2).toFixed(2);
-            flake.style.animationDuration = (6 + Math.random() * 6) + "s";
-            flake.style.zIndex = "9";
-        } else {
-            flake.style.fontSize = (7 + Math.random() * 6) + "px";
-            flake.style.opacity = (0.35 + Math.random() * 0.3).toFixed(2);
-            flake.style.animationDuration = (12 + Math.random() * 10) + "s";
-        }
-
-        flake.style.animationDelay = (-Math.random() * 20) + "s";
-        flake.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
-        layer.appendChild(flake);
-    }
-})();
-
-// ZENELEJÁTSZÓ
-const music = document.getElementById("birthdayMusic");
-const musicButton = document.getElementById("musicButton");
-const musicLabel = document.getElementById("musicLabel");
-
-music.volume = 0.18;
-let isPlaying = false;
-
-musicButton.addEventListener("click", async () => {
-    if (!isPlaying) {
-        try {
-            await music.play();
-            isPlaying = true;
-            musicLabel.textContent = "ZENE SZÓL ♫";
-        } catch (error) {
-            musicLabel.textContent = "NEM SIKERÜLT ELINDÍTANI";
-        }
-    } else {
-        music.pause();
-        isPlaying = false;
-        musicLabel.textContent = "ZENE INDÍTÁSA";
-    }
-});
-
-// SZEKCIÓK MEGJELENÍTÉSE KIVÁLASZTÁS ALAPJÁN
-function showSection(targetId) {
-    const gallerySec = document.getElementById("gallery");
-    const bannerSec = document.getElementById("bannerSection");
-    const personalSec = document.getElementById("personal");
-
-    if (targetId === 'personal') {
-        personalSec.classList.add("visible");
-        bannerSec.classList.add("visible");
-        gallerySec.classList.remove("visible");
-        
-        personalSec.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-        launchConfetti();
-    } else if (targetId === 'gallery') {
-        gallerySec.classList.add("visible");
-        personalSec.classList.remove("visible");
-        bannerSec.classList.remove("visible");
-
-        gallerySec.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-    }
-}
-
-// HANGULATOS CSILLANÁSOK
-function launchConfetti() {
-    const container = document.getElementById("confetti");
-    const colors = ["#ffffff", "#dcebf4", "#b9d1e0", "#e8f2f8", "#a9c5d7", "#f7fbff"];
-
-    for (let i = 0; i < 90; i++) {
-        const piece = document.createElement("div");
-        piece.className = "confetti-piece";
-        piece.style.left = Math.random() * 100 + "vw";
-        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
-        piece.style.animationDuration = (3 + Math.random() * 4) + "s";
-        piece.style.animationDelay = Math.random() * 1.5 + "s";
-        piece.style.transform = "rotate(" + Math.random() * 360 + "deg)";
-        container.appendChild(piece);
-
-        setTimeout(() => {
-            piece.remove();
-        }, 8500);
-    }
-}
-</script>
-
+MADE WITH CARE · A LITTLE BIRTHDAY SURPRISE
 </body>
 </html>
