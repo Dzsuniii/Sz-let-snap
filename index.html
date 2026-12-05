@@ -616,6 +616,38 @@ footer {
     }
 }
 
+
+/* ORCHIDEÁK – dekorációs réteg, a meglévő oldalelrendezés módosítása nélkül */
+#orchid-garden {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+.orchid {
+    position: absolute;
+    width: var(--orchid-size, 112px);
+    opacity: var(--orchid-opacity, .72);
+    filter: drop-shadow(0 5px 9px rgba(78, 91, 112, .13));
+    transform: rotate(var(--orchid-rotate, 0deg));
+    animation: orchidFloat var(--orchid-speed, 8s) ease-in-out infinite alternate;
+}
+.orchid svg { display: block; width: 100%; height: auto; overflow: visible; }
+@keyframes orchidFloat {
+    from { translate: 0 0; }
+    to { translate: 0 -9px; }
+}
+/* Csak a rétegsorrendet állítjuk; a topbar eredeti absolute pozíciója megmarad. */
+.hero, section, footer {
+    position: relative;
+    z-index: 2;
+}
+.topbar { z-index: 20; }
+@media(max-width: 700px) {
+    .orchid { width: calc(var(--orchid-size, 112px) * .68); opacity: .56; }
+}
+
 /* MOBIL */
 
 @media(max-width: 700px) {
@@ -672,6 +704,7 @@ footer {
 <div class="background"></div>
 <div class="winter-landscape" aria-hidden="true"></div>
 <div id="snowfall" aria-hidden="true"></div>
+<div id="orchid-garden" aria-hidden="true"></div>
 <div id="confetti"></div>
 
 <!-- ZENE -->
@@ -918,6 +951,72 @@ footer {
         flake.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
         layer.appendChild(flake);
     }
+})();
+
+
+// SZÍNES ORCHIDEÁK – a díszítés külön rétegen fut, nem módosítja a tartalmi elemeket.
+(() => {
+    const garden = document.getElementById("orchid-garden");
+    if (!garden) return;
+
+    const palettes = [
+        { light: "#fff0f7", dark: "#d98ab5", heart: "#f5c2d8", center: "#b65d8d", line: "#c77da4" },
+        { light: "#f4efff", dark: "#a995dc", heart: "#f7d8ed", center: "#896ab9", line: "#9b85c9" },
+        { light: "#fff4e8", dark: "#e7a7a0", heart: "#ffe0b6", center: "#c97875", line: "#d18b89" },
+        { light: "#f4f8ff", dark: "#8eb6d9", heart: "#fff0c8", center: "#628eaf", line: "#7fa7c5" }
+    ];
+
+    function makeOrchid(id, c) {
+        return `
+        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="petal-${id}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="${c.light}"/>
+              <stop offset="1" stop-color="${c.dark}"/>
+            </linearGradient>
+            <radialGradient id="heart-${id}">
+              <stop offset="0" stop-color="#fff5c9"/>
+              <stop offset=".58" stop-color="${c.heart}"/>
+              <stop offset="1" stop-color="${c.dark}"/>
+            </radialGradient>
+          </defs>
+          <g stroke="${c.line}" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M88 87 C48 77 35 45 58 28 C78 14 93 47 94 78Z" fill="url(#petal-${id})"/>
+            <path d="M92 83 C91 42 116 17 137 34 C157 51 126 78 99 91Z" fill="url(#petal-${id})"/>
+            <path d="M94 91 C133 62 165 77 157 101 C150 124 117 113 96 101Z" fill="url(#petal-${id})"/>
+            <path d="M87 96 C105 132 89 158 66 147 C43 136 62 106 82 91Z" fill="url(#petal-${id})"/>
+            <path d="M83 88 C48 112 22 98 31 76 C40 54 68 70 91 82Z" fill="url(#petal-${id})"/>
+            <path d="M78 83 C88 65 108 65 118 83 C127 101 109 119 91 113 C73 108 68 96 78 83Z" fill="url(#heart-${id})"/>
+            <path d="M88 92 C96 82 109 85 109 96 C109 106 98 111 90 104 C85 100 84 96 88 92Z" fill="${c.center}" stroke="none"/>
+            <circle cx="99" cy="96" r="4" fill="#fff7df" stroke="none"/>
+          </g>
+          <path d="M91 111 C87 128 91 145 104 158" fill="none" stroke="#8cae9a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M96 137 C76 124 65 133 68 146 C81 149 91 145 96 137Z" fill="#a9c8b0" stroke="#789d88" stroke-width="1"/>
+        </svg>`;
+    }
+
+    const placements = [
+        { left: "-18px", top: "13%", size: "112px", rotate: "-13deg" },
+        { right: "-18px", top: "19%", size: "126px", rotate: "15deg" },
+        { left: "-22px", top: "49%", size: "92px", rotate: "12deg" },
+        { right: "-25px", top: "57%", size: "118px", rotate: "-16deg" },
+        { left: "-8px", top: "82%", size: "126px", rotate: "8deg" },
+        { right: "-18px", top: "89%", size: "94px", rotate: "-9deg" }
+    ];
+
+    placements.forEach((p, i) => {
+        const flower = document.createElement("div");
+        flower.className = "orchid";
+        flower.style.left = p.left || "auto";
+        flower.style.right = p.right || "auto";
+        flower.style.top = p.top;
+        flower.style.setProperty("--orchid-size", p.size);
+        flower.style.setProperty("--orchid-rotate", p.rotate);
+        flower.style.setProperty("--orchid-opacity", i % 2 ? ".62" : ".74");
+        flower.style.setProperty("--orchid-speed", (7 + i * .7) + "s");
+        flower.innerHTML = makeOrchid(i, palettes[i % palettes.length]);
+        garden.appendChild(flower);
+    });
 })();
 
 // ZENELEJÁTSZÓ
